@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="game.catfreedom.asg1.GameController"
+      style="-fx-background-color: #66BB6A; 
+             -fx-min-width: 1450; -fx-max-width: 1800; 
+             -fx-min-height: 1000; -fx-max-height: 1000;">
+    
+    <StackPane style="-fx-min-width: 1200; -fx-max-width: 1800; 
+                     -fx-min-height: 1000; -fx-max-height: 1000;">
+        <AnchorPane fx:id="gameRoot"/>
+
+        <VBox fx:id="introScreen" alignment="CENTER" spacing="20"
+              style="-fx-background-color: rgba(56, 142, 60, 0.95); 
+                     -fx-background-radius: 25;
+                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 15, 0, 0, 0);
+                     -fx-border-color: #C5E1A5;
+                     -fx-border-width: 3;
+                     -fx-border-radius: 25;
+                     -fx-min-width: 1400; -fx-max-width: 1400;">
+            <padding>
+                <Insets top="40" right="50" bottom="40" left="50"/>
+            </padding>
+            <Label text="Cat Freedom!"
+                   style="-fx-font-size: 72; 
+                          -fx-text-fill: #F1F8E9;
+                          -fx-font-weight: bold;
+                          -fx-effect: dropshadow(gaussian, #1B5E20, 10, 0.3, 0, 0);"/>
+            <Label fx:id="gameIntro" wrapText="true" textAlignment="CENTER"
+                   style="-fx-font-size: 28; 
+                          -fx-text-fill: #C5E1A5;
+                          -fx-text-alignment: center;"/>
+            <Label text="Press any key to start"
+                   style="-fx-font-size: 32; 
+                          -fx-text-fill: #F1F8E9;
+                          -fx-font-weight: bold;
+                          -fx-effect: dropshadow(gaussian, #1B5E20, 5, 0.2, 0, 0);"/>
+        </VBox>
+
+        <VBox fx:id="gameOverScreen" alignment="CENTER" spacing="20" visible="false"
+              style="-fx-background-color: rgba(27, 94, 32, 0.95);
+                     -fx-background-radius: 25;
+                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 15, 0, 0, 0);
+                     -fx-border-color: #A5D6A7;
+                     -fx-border-width: 3;
+                     -fx-border-radius: 25;
+                     -fx-min-width: 1400; -fx-max-width: 1400;">
+            <padding>
+                <Insets top="40" right="50" bottom="40" left="50"/>
+            </padding>
+            <Label fx:id="gameOverText" text="Game Over!"
+                   style="-fx-font-size: 72; 
+                          -fx-text-fill: #F1F8E9;
+                          -fx-font-weight: bold;
+                          -fx-effect: dropshadow(gaussian, #1B5E20, 10, 0.3, 0, 0);"/>
+            <Label fx:id="finalScoreText"
+                   style="-fx-font-size: 36; 
+                          -fx-text-fill: #C5E1A5;"/>
+            <Button fx:id="restartButton" text="Restart Game" onAction="#onRestartButtonClicked"
+                    style="-fx-font-size: 28; 
+                           -fx-background-color: #81C784;
+                           -fx-text-fill: #1B5E20;
+                           -fx-padding: 20 60;
+                           -fx-background-radius: 30;
+                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 0);
+                           -fx-font-weight: bold;
+                           -fx-cursor: hand;"/>
+        </VBox>
+    </StackPane>
+
+    <VBox alignment="TOP_CENTER" spacing="25"
+          style="-fx-background-color: #43A047;
+                 -fx-background-radius: 25;
+                 -fx-padding: 40;
+                 -fx-min-width: 400;
+                 -fx-max-width: 400;
+                 -fx-min-height: 1000;
+                 -fx-max-height: 1000;
+                 -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 15, 0, 0, 0);
+                 -fx-border-color: #C5E1A5;
+                 -fx-border-width: 2;
+                 -fx-border-radius: 25;">
+        <padding>
+            <Insets top="30" right="25" bottom="30" left="25"/>
+        </padding>
+        <Label text="SCORES"
+               style="-fx-font-size: 48;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #F1F8E9;
+                      -fx-effect: dropshadow(gaussian, #1B5E20, 5, 0.2, 0, 0);"/>
+        <VBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #66BB6A;
+                     -fx-background-radius: 20;
+                     -fx-padding: 30;
+                     -fx-border-color: #C5E1A5;
+                     -fx-border-width: 1;
+                     -fx-border-radius: 20;">
+            <Label text="Current Score:"
+                   style="-fx-font-size: 28;
+                          -fx-text-fill: #F1F8E9;"/>
+            <Label fx:id="currentScoreLabel" text="0"
+                   style="-fx-font-size: 56;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #F1F8E9;"/>
+            <Label text="High Score:"
+                   style="-fx-font-size: 28;
+                          -fx-text-fill: #F1F8E9;"/>
+            <Label fx:id="highScoreLabel" text="0"
+                   style="-fx-font-size: 56;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #F1F8E9;"/>
+        </VBox>
+    </VBox>
+</HBox>
